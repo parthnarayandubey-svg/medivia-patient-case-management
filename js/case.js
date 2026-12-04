@@ -1,9 +1,4 @@
-// ==========================================
-// MEDIVIA - Case Taking JavaScript
-// Course: CSE326 (HTML, CSS & JavaScript)
-// ==========================================
 
-// Function to load patients into the dropdown
 function loadPatientDropdown() {
     let select = document.getElementById("selectPatient");
     select.innerHTML = "<option value=''>-- Choose a Patient --</option>";
@@ -13,7 +8,7 @@ function loadPatientDropdown() {
         return;
     }
 
-    // Add patients to select dropdown
+
     for (let i = 0; i < patients.length; i++) {
         let option = document.createElement("option");
         option.value = patients[i].id;
@@ -62,7 +57,7 @@ function displayPatientCase(id) {
     }
 }
 
-// Function to save case details
+
 function saveCase() {
     let select = document.getElementById("selectPatient");
     let patientId = select.value;

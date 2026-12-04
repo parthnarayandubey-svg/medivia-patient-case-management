@@ -1,9 +1,3 @@
-/* 
-   MEDIVIA - Patient Case Taking Software
-   CSS Stylesheet
-   Subject: CSE326 (HTML, CSS & JavaScript)
-   Team Members: Parth Narayan Dubey, Aryan Sharma, Rohit Kumar
-*/
 
 * {
     margin: 0;
@@ -199,6 +193,7 @@ legend {
     border-radius: 4px;
     font-size: 14px;
     background-color: #ffffff;
+    color: black;
 }
 
 .form-group input:focus,

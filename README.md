@@ -9,17 +9,11 @@ A simple, lightweight client-side Patient Case Taking and Clinical Record Manage
 - **Project Name:** MEDIVIA
 - **Project Title:** Patient Case Taking Software
 - **Course Code:** CSE326
-- **Course Title:** Internet Programming / Web Development Laboratory
+- **Course Title:** Internet Programming 
 - **Class:** 1st Year B.Tech - Computer Science and Engineering
 - **Academic Session:** 2026
 
-###  Team Members
 
-1. **Parth Narayan Dubey** - Roll No: `12401001` (B.Tech CSE 1st Year)
-2. **Samarth Bhuwalka** - Roll No: `12627162` (B.Tech CSE 1st Year)
-3. **Yuvraj Singh** - Roll No: `12625651` (B.Tech CSE 1st Year)
-
----
 
 ## Technologies Used
 

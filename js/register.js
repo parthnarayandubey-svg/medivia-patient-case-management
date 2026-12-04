@@ -1,9 +1,4 @@
-// ==========================================
-// MEDIVIA - Patient Registration JavaScript
-// Course: CSE326 (HTML, CSS & JavaScript)
-// ==========================================
 
-// Function to generate new Patient ID automatically
 function generatePatientId() {
     let patients = JSON.parse(localStorage.getItem("patients"));
     if (!patients) {

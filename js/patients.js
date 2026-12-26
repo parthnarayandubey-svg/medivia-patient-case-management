@@ -14,7 +14,7 @@ function displayPatients(filterText) {
 
     let matchCount = 0;
 
-    s
+    
     for (let i = 0; i < patients.length; i++) {
         let p = patients[i];
 

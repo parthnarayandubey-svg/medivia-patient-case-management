@@ -1,27 +1,30 @@
-
-function generatePatientId() {
-    let patients = JSON.parse(localStorage.getItem("patients"));
-    if (!patients) {
-        patients = [];
-    }
-    // Calculate new ID like P101, P102...
-    let count = patients.length + 1;
-    let nextId = "P" + (100 + count);
-    return nextId;
+function getPatients() {
+    return JSON.parse(localStorage.getItem("patients")) || [];
 }
 
-// When page loads, generate ID
-window.onload = function() {
-    document.getElementById("patientId").value = generatePatientId();
-};
+// Sabse badi maujooda ID + 1
+function generatePatientId() {
+    let patients = getPatients();
+    let max = 100;
+    for (let i = 0; i < patients.length; i++) {
+        let num = Number(patients[i].id.slice(1)); // "P102" -> 102
+        if (num > max) {
+            max = num;
+        }
+    }
+    return "P" + (max + 1);
+}
 
-// Handle Form Submission
+function showNextId() {
+    document.getElementById("patientId").value = generatePatientId();
+}
+
+window.onload = showNextId;
+
 let form = document.getElementById("patientForm");
-form.addEventListener("submit", function(event) {
-    // Prevent default form submission reload
+form.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    // Get input values
     let id = document.getElementById("patientId").value;
     let name = document.getElementById("patientName").value.trim();
     let age = document.getElementById("patientAge").value.trim();
@@ -29,19 +32,19 @@ form.addEventListener("submit", function(event) {
     let phone = document.getElementById("patientPhone").value.trim();
     let symptoms = document.getElementById("patientSymptoms").value.trim();
 
-    // Basic Validation
     if (name === "" || age === "" || phone === "" || symptoms === "") {
         alert("Please fill in all fields!");
         return;
     }
 
-    if (phone.length < 10) {
+    // Exactly 10 digits
+    if (!/^\d{10}$/.test(phone)) {
         alert("Please enter a valid 10-digit phone number!");
         return;
     }
 
-    // Create a new patient object
-    let newPatient = {
+    let patients = getPatients();
+    patients.push({
         id: id,
         name: name,
         age: age,
@@ -51,31 +54,16 @@ form.addEventListener("submit", function(event) {
         diagnosis: "",
         medicine: "",
         remarks: ""
-    };
-
-    // Get existing patients list from localStorage
-    let patients = JSON.parse(localStorage.getItem("patients"));
-    if (!patients) {
-        patients = [];
-    }
-
-    // Add new patient into array
-    patients.push(newPatient);
-
-    // Save updated array to localStorage
+    });
     localStorage.setItem("patients", JSON.stringify(patients));
 
-    // Show success alert
     alert("Patient Registered Successfully! Patient ID: " + id);
 
-    // Reset form and generate new ID for next patient
     form.reset();
-    document.getElementById("patientId").value = generatePatientId();
+    showNextId();
 });
 
-// Handle Reset Button
-let resetBtn = document.getElementById("resetBtn");
-resetBtn.addEventListener("click", function() {
+document.getElementById("resetBtn").addEventListener("click", function () {
     form.reset();
-    document.getElementById("patientId").value = generatePatientId();
+    showNextId();
 });
